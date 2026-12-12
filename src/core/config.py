@@ -25,4 +25,7 @@ class GameConfig:
     enemy_color: tuple[int, int, int] = (225, 80, 90)
     player_projectile_color: tuple[int, int, int] = (255, 255, 255)
     enemy_projectile_color: tuple[int, int, int] = (245, 190, 70)
-
+    asset_root_candidates: tuple[Path, ...] = (
+        Path(".ia/assets"),
+        Path(".ai/assets"),
+    )

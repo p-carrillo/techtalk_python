@@ -4,6 +4,8 @@ from __future__ import annotations
 
 from typing import Any
 
+from src.assets.asset_catalog import AssetCatalog
+from src.core.asset_runtime import resolve_asset_runtime
 from src.core.config import GameConfig
 from src.core.game_loop import GameLoop
 from src.persistence.sqlite_connection import SQLiteConnectionFactory
@@ -31,6 +33,8 @@ class SpaceInvadersGame:
         self.input_system = InputSystem()
         self.render_system = RenderSystem()
         self.game_loop = GameLoop(target_fps=self.config.target_fps)
+        self.asset_runtime = resolve_asset_runtime(self.config.asset_root_candidates)
+        self.asset_catalog = AssetCatalog(self.asset_runtime.asset_root)
         self.high_score = self.score_repository.get_high_score()
         self.current_scene: BaseScene = MenuScene(self.config)
 
@@ -45,6 +49,8 @@ class SpaceInvadersGame:
         title_font = pygame_module.font.SysFont("arial", 54)
         text_font = pygame_module.font.SysFont("arial", 28)
         clock = pygame_module.time.Clock()
+        for warning in self.asset_runtime.warnings:
+            print(f"[assets] {warning}")
 
         running = True
         while running:
@@ -75,6 +81,7 @@ class SpaceInvadersGame:
                     "title_font": title_font,
                     "text_font": text_font,
                     "high_score": self.high_score,
+                    "asset_catalog": self.asset_catalog,
                 },
             )
             pygame_module.display.flip()
@@ -116,4 +123,3 @@ class SpaceInvadersGame:
                 "pygame no esta instalado. Ejecuta `pip install -r requirements.txt`."
             ) from exc
         return pygame
-

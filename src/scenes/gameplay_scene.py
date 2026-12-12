@@ -46,6 +46,13 @@ class GameplayScene(BaseScene):
         self.movement_system = MovementSystem()
         self.collision_system = CollisionSystem()
         self.score_system = ScoreSystem(points_per_enemy=100)
+        self._sprite_keys = {
+            "player": "player.default",
+            "enemy": "enemy.basic.red",
+            "projectile_player": "laser.player",
+            "projectile_enemy": "laser.enemy",
+            "hud_life": "hud.life",
+        }
 
     def handle_input(self, input_state: InputState) -> None:
         self._input_state = input_state
@@ -126,6 +133,8 @@ class GameplayScene(BaseScene):
             score=self.score,
             high_score=int(render_context.get("high_score", 0)),
             level=self.level,
+            asset_catalog=render_context.get("asset_catalog"),
+            sprite_keys=self._sprite_keys,
         )
 
     def _build_enemy_wave(self, level: int) -> list[Enemy]:
@@ -161,4 +170,3 @@ class GameplayScene(BaseScene):
         self.enemies = self._build_enemy_wave(level=self.level)
         self.enemy_direction = 1
         self.enemy_fire_interval = max(0.45, self.enemy_fire_interval - 0.08)
-

@@ -23,6 +23,12 @@ pip install -r requirements.txt
 python3 -m src.main
 ```
 
+## Assets Graficos
+- El runtime busca assets en este orden: `.ia/assets` y luego `.ai/assets`.
+- Si `.ia/assets` no existe, el juego usa `.ai/assets` automaticamente.
+- Si no se encuentra ninguno de los dos directorios, el juego entra en modo fallback
+  y renderiza placeholders para mantener jugabilidad sin bloquear ejecucion.
+
 ## Ejecutar tests
 ```bash
 pytest -q
@@ -35,4 +41,3 @@ pytest -q
 - `src/systems`: input, movimiento, colision, score, render.
 - `src/repositories` y `src/persistence`: SQLite + repositorios.
 - `tests/unit` y `tests/integration`.
-
